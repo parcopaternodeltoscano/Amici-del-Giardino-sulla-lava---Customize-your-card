@@ -1,2 +1,2 @@
-# Amici-del-Giardino-sulla-lava---Customize-your-card
+# Amici-del-Giardino-sulla-lava
 Personalizza la tua card. 
