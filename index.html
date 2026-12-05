@@ -90,10 +90,10 @@ button:disabled{opacity:.5;cursor:wait}
 <section id="home">
 <header class="top"><div class="brand"><span class="logo" role="img" aria-label="Parco Paternò del Toscano"></span><span class="pill">Adesioni aperte</span></div>
 <div class="in"><h1>Scegli la tua tessera e rendila tua.</h1>
-<p class="intro">Amici del Giardino sulla Lava è il programma annuale di sostegno del Parco. Scegli la formula con cui hai aderito, scrivi il tuo nome e ricevi subito la tessera via email, in immagine e PDF.</p></div></header>
+<p class="intro">Amici del Giardino sulla Lava è il programma annuale di sostegno del Parco. Scegli la tessera della tua donazione, scrivi il tuo nome e ricevi subito la tessera via email, in immagine e PDF.</p></div></header>
 <div class="tiles" id="tiles"></div>
 <div class="how">
-<div><b>Scegli la tua formula</b><p>Amico, Sostenitore o Custode: la stessa che hai acquistato.</p></div>
+<div><b>Scegli la tua tessera</b><p>Amico, Sostenitore o Custode: la stessa della tua donazione.</p></div>
 <div><b>Personalizza</b><p>Nome, cognome, colore e grafica della tessera. Gli studenti possono aggiungere i pronomi.</p></div>
 <div><b>Ricevila via email</b><p>Ti arrivano l’immagine e il PDF. Quella stampata la ritiri alla tua prossima visita.</p></div>
 </div>
@@ -101,7 +101,7 @@ button:disabled{opacity:.5;cursor:wait}
 </section>
 
 <section id="edit" hidden><div class="wrap">
-<div class="edtop"><a class="back" id="back" href="#formule">← Tutte le formule</a><span class="logo" role="img" aria-label="Parco Paternò del Toscano"></span></div>
+<div class="edtop"><a class="back" id="back" href="#formule">← Tutte le tessere</a><span class="logo" role="img" aria-label="Parco Paternò del Toscano"></span></div>
 <div class="ed">
 <div class="pv"><div class="stage"><canvas id="cv" aria-label="Anteprima della tessera"></canvas></div>
 <div class="flip" role="group" aria-label="Lato della tessera"><button type="button" data-side="front" aria-pressed="true">Fronte</button><button type="button" data-side="back" aria-pressed="false">Retro</button></div>
@@ -213,7 +213,7 @@ function front(st){
 function back(st){
  const stripe=st.f==='amico'?(AMC[st.col]||AMC.lime).bg:st.f==='sostenitore'?(SOC[st.scol]||SOC.verde).bg:(CUC[st.ccol]||CUC.bordeaux).bg,x=14,cu=st.f==='custode';
  const o=[R(-B,-B,W+2*B,H+2*B,'s'),R(-B,-B,B+9,H+2*B,stripe),TX('Amici del Giardino sulla Lava',x,10.4,'sx',8.4,'t',{mw:44}),
-  TX('Formula '+F[st.f].n+' · '+price(st)+' · contributo annuale',x,15.2,'s',6,'t',{mw:44})];
+  TX(F[st.f].n+' · Donazione '+price(st),x,15.2,'s',6,'t',{mw:44})];
  const bn=F[st.f].ben,st0=bn.length>4?21.6:22.6,dy=bn.length>4?4.15:4.6,bc=cu?(CUC[st.ccol]||CUC.bordeaux).bg:'v';
  bn.forEach((b,i)=>{const y=st0+i*dy;o.push(O(x+.8,y-1.05,.55,bc),TX(b,x+3,y,i===0?'sb':'s',6,'t',{mw:66}))});
  const lc=cu?(CUC[st.ccol]||CUC.bordeaux).bg:(st.f==='sostenitore'&&st.scol!=='pesca')?'v':'t';
@@ -306,7 +306,7 @@ function drawTiles(){document.querySelectorAll('#tiles canvas').forEach(cv=>{con
 function chips(id,name,items,val){$(id).innerHTML=items.map(([v,l,sw,ex])=>'<label><input type="radio" name="'+name+'" value="'+v+'"'+(v===val?' checked':'')+'><span>'+(sw?'<i style="background:'+sw+'"></i>':'')+l+(ex?' <b>'+ex+'</b>':'')+'</span></label>').join('')}
 function syncForm(){
  const f=F[st.f];document.body.dataset.f=st.f;
- $('ftag').textContent=f.n+' · '+f.tag;$('ftitle').textContent='La tua tessera '+f.n;$('fdesc').textContent=f.desc+' Contributo annuale: '+price(st)+'.';
+ $('ftag').textContent=f.n+' · '+f.tag;$('ftitle').textContent='La tua tessera '+f.n;$('fdesc').textContent=f.desc+' Donazione: '+price(st)+'.';
  document.querySelectorAll('[data-only]').forEach(e=>e.hidden=!e.dataset.only.split(' ').includes(st.f));
  $('pronf').hidden=!(st.f==='amico'&&st.tipo==='studente');
  chips('tipo','tipo',TIPI.map(t=>[t[0],t[1],'',t[2]]),st.tipo);chips('col','col',Object.entries(AMC).map(([k,v])=>[k,v.lab,C[v.bg].h]),st.col);
@@ -316,7 +316,7 @@ function redraw(){const cv=$('cv'),w=cv.clientWidth||600;cv.width=Math.round(w*(
 function say(t,cls=''){$('st').textContent=t;$('st').className=cls}
 $('fm').addEventListener('input',e=>{const t=e.target;
  if(t.type==='radio'){st[t.name]=t.value;if(t.name==='tipo')syncForm()}else if(t.id in st&&t.id!=='hp'){st[t.id]=t.value;t.removeAttribute('aria-invalid')}
- save();redraw();if(t.name==='tipo')$('fdesc').textContent=F[st.f].desc+' Contributo annuale: '+price(st)+'.'});
+ save();redraw();if(t.name==='tipo')$('fdesc').textContent=F[st.f].desc+' Donazione: '+price(st)+'.'});
 document.querySelectorAll('.flip button').forEach(b=>b.onclick=()=>{side=b.dataset.side;document.querySelectorAll('.flip button').forEach(x=>x.setAttribute('aria-pressed',x===b));redraw()});
 
 /* ===== file ===== */
