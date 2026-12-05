@@ -126,7 +126,7 @@ button:disabled{opacity:.5;cursor:wait}
 <label class="ck"><input type="checkbox" id="ok"><span>Acconsento al trattamento dei miei dati (nome, email e telefono) per l’emissione della tessera e per i contatti relativi al ritiro. <a id="priv" target="_blank" rel="noopener" hidden>Informativa privacy</a></span></label>
 <button class="btn" id="send" type="submit">Richiedi la tessera</button>
 <p id="st" role="status" aria-live="polite"></p>
-<p class="small">Riceverai un’email di conferma. La tessera la controlliamo e la stampiamo noi: ti avviseremo quando sarà pronta.</p>
+<p class="small">Riceverai via email la tua tessera digitale, in immagine e PDF. Quella stampata la prepariamo noi: ti avviseremo quando sarà pronta.</p>
 </form></div></div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -335,13 +335,13 @@ const b64=b=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(Stri
 $('fm').addEventListener('submit',e=>{e.preventDefault();if(!check(true))return;
  if(!ENDPOINT){say('Anteprima: l’invio si attiva quando la pagina è collegata al modulo del Parco.','err');return}
  run(async()=>{  const s=cur();say('Preparo la tua tessera…');
-  const[png,prn]=await Promise.all([makePNG(s),makePDF(s,true)]);say('Invio in corso…');
+  const[png,pdf,prn]=await Promise.all([makePNG(s),makePDF(s,false),makePDF(s,true)]);say('Invio in corso…');
   const tipo=(TIPI.find(t=>t[0]===s.tipo)||TIPI[0])[1];
   const body=JSON.stringify({hp:$('hp').value,email:s.email.trim(),telefono:s.tel.trim(),nome:s.nome.trim(),cognome:s.cognome.trim(),pronomi:s.f==='amico'&&s.tipo==='studente'?s.pron.trim():'',
    formula:F[s.f].n,tipologia:s.f==='amico'?tipo:'',variante:s.f==='amico'?AMC[s.col].lab+' / '+s.sym+' / testo '+(TCOL[s.tcol]||TCOL.verde).lab.toLowerCase():s.f==='sostenitore'?SOC[s.scol].lab:CUC[s.ccol].lab+' / '+s.csym,
-   prezzo:price(s),valida:until,file:fname(s),png:await b64(png),print:await b64(prn)});
+   prezzo:price(s),valida:until,file:fname(s),png:await b64(png),pdf:await b64(pdf),print:await b64(prn)});
   await post(body);
-  say('Fatto! Abbiamo ricevuto la tua richiesta e ti abbiamo mandato un’email di conferma a '+s.email.trim()+' (controlla anche lo spam). Ti contatteremo quando la tessera sarà pronta.','ok')})});
+  say('Fatto! Ti abbiamo mandato la tua tessera digitale, in immagine e PDF, a '+s.email.trim()+' (controlla anche lo spam). Ti contatteremo quando la tessera stampata sarà pronta.','ok')})});
 async function post(b){const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:typeof b==='string'?b:JSON.stringify(b)});
  const j=await r.json().catch(()=>({ok:false,error:'risposta non valida'}));if(!j.ok)throw new Error(j.error||'invio non riuscito');return j}
 
