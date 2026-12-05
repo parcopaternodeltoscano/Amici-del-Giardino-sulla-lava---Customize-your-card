@@ -147,11 +147,11 @@ const STD={s:['helvetica','normal'],sb:['helvetica','bold'],sx:['helvetica','bol
 
 const F={
 amico:{n:'Amico',tag:'Partecipa',L:'A',desc:'Per chi desidera esserci, conoscere il Giardino e partecipare alla sua vita.',
- ben:['Una visita guidata con caffè di benvenuto','Gruppo di lettura in natura','Agevolazioni sulle attività selezionate','Appuntamento annuale della comunità']},
+ ben:['Agevolazione del 10% su un’attività al mese','Una visita guidata con caffè di benvenuto','Gruppo di lettura in natura','Appuntamento annuale della comunità']},
 sostenitore:{n:'Sostenitore',tag:'Contribuisci',L:'S',price:'150 €',desc:'Per chi desidera sostenere concretamente la cura del Giardino e lo sviluppo dei suoi progetti.',
- ben:['Cinque ingressi per visite guidate','Incontri botanici dedicati','Gruppo di lettura e giornate di cura condivisa','Libro Il Giardino sulla Lava e borsa dedicata']},
+ ben:['Agevolazione del 15% su un’attività al mese','Cinque ingressi per visite guidate','Incontri botanici dedicati','Gruppo di lettura e giornate di cura condivisa','Aggiornamenti periodici sui progetti']},
 custode:{n:'Custode',tag:'Lascia un segno',L:'C',price:'da 500 €',desc:'Per chi desidera contribuire alla conservazione del patrimonio botanico e alla storia futura del Giardino.',
- ben:['Visita guidata privata fino a 12 ospiti','Sostegno simbolico di una pianta o collezione','Esperienze e incontri dedicati','Libro, borsa e borraccia termica']}};
+ ben:['Agevolazione del 20% su un’attività al mese','Visita guidata privata fino a 12 ospiti','Sostegno simbolico di una pianta o collezione','Esperienze e incontri dedicati','Aggiornamenti sui progetti e menzione pubblica']}};
 const TIPI=[['ordinario','Ordinario','50 €'],['studente','Studente','25 €'],['sport','Attività sportive','25 €'],['famiglia','Famiglia','80 €']];
 const AMC={lime:{bg:'l',blob:'r',lab:'Lime'},rosa:{bg:'r',blob:'a',lab:'Rosa'},arancio:{bg:'a',blob:'p',lab:'Arancio'}};
 const SYM=[['asterisco','Asterisco'],['fiore','Fiore']];
@@ -212,11 +212,12 @@ function front(st){
  return o}
 function back(st){
  const stripe=st.f==='amico'?(AMC[st.col]||AMC.lime).bg:st.f==='sostenitore'?(SOC[st.scol]||SOC.verde).bg:(CUC[st.ccol]||CUC.bordeaux).bg,x=14,cu=st.f==='custode';
- const o=[R(-B,-B,W+2*B,H+2*B,'s'),R(-B,-B,B+9,H+2*B,stripe),TX('Amici del Giardino sulla Lava',x,11,'sx',9.5,'t',{mw:66}),
-  TX('Formula '+F[st.f].n+' · '+price(st)+' · contributo annuale',x,16.4,'s',6.4,'t',{mw:66})];
- F[st.f].ben.forEach((b,i)=>{const y=23.4+i*4.7;o.push(O(x+.8,y-1.1,.6,cu?(CUC[st.ccol]||CUC.bordeaux).bg:'v'),TX(b,x+3,y,'s',6.2,'t',{mw:64}))});
+ const o=[R(-B,-B,W+2*B,H+2*B,'s'),R(-B,-B,B+9,H+2*B,stripe),TX('Amici del Giardino sulla Lava',x,10.4,'sx',8.4,'t',{mw:44}),
+  TX('Formula '+F[st.f].n+' · '+price(st)+' · contributo annuale',x,15.2,'s',6,'t',{mw:44})];
+ const bn=F[st.f].ben,st0=bn.length>4?21.6:22.6,dy=bn.length>4?4.15:4.6,bc=cu?(CUC[st.ccol]||CUC.bordeaux).bg:'v';
+ bn.forEach((b,i)=>{const y=st0+i*dy;o.push(O(x+.8,y-1.05,.55,bc),TX(b,x+3,y,i===0?'sb':'s',6,'t',{mw:66}))});
  const lc=cu?(CUC[st.ccol]||CUC.bordeaux).bg:(st.f==='sostenitore'&&st.scol!=='pesca')?'v':'t';
- o.push(LG(W-5-22,39,22,lc),TX('Tessera personale e non cedibile',x,44.4,'s',5.6,'t'),TX('parcopaternodeltoscano.it',x,48.8,'sb',6,'t'));
+ o.push(LG(W-5-19,3.6,19,lc),LN(x,44.6,W-5,44.6,'t',.12),TX('parcopaternodeltoscano.it',x,49,'sb',5.8,'t'),TX('Tessera personale e non cedibile',W-5,49,'s',5.4,'t',{al:'right'}));
  return o}
 
 /* ===== resa su canvas ===== */
